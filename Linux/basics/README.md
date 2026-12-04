@@ -1,0 +1,265 @@
+# Linux Basics
+
+## 1. Introduction to Linux
+
+Linux is an open-source operating system kernel. Ubuntu is a Linux distribution that provides a complete operating system using the Linux kernel.
+
+I am using Ubuntu 22.04.5 LTS through WSL2 on Windows.
+
+### Important Terms
+
+- **Linux:** The operating system kernel.
+- **Ubuntu:** A Linux distribution.
+- **WSL2:** Windows Subsystem for Linux 2, which allows Linux environments to run on Windows.
+- **Terminal:** An application used to interact with the command line.
+- **Shell:** A program that interprets commands.
+- **Bash:** A commonly used Linux shell.
+- **Kernel:** The core of the operating system that manages hardware and system resources.
+
+## 2. Understanding the Terminal Prompt
+
+Example:
+
+```bash
+vamsi@LAPTOP-NDU364HI:~$
+```
+
+- `vamsi`: Current username.
+- `LAPTOP-NDU364HI`: Hostname.
+- `~`: Current directory, representing the user's home directory.
+- `$`: Indicates a normal user's shell prompt. Root commonly uses `#`.
+
+## 3. Basic Linux Commands
+
+### 3.1 Checking Current User and Directory
+
+| Command | Purpose |
+|---|---|
+| `whoami` | Displays the current username |
+| `pwd` | Displays the current working directory |
+| `echo $SHELL` | Displays the current shell path |
+| `cat /etc/os-release` | Displays Linux distribution information |
+| `clear` | Clears the terminal screen |
+
+### 3.2 Listing Files and Directories
+
+| Command | Purpose |
+|---|---|
+| `ls` | Lists files and directories |
+| `ls -l` | Displays detailed file information |
+| `ls -a` | Displays hidden files |
+| `ls -la` | Displays all files in detailed format |
+| `ls -lh` | Displays file sizes in human-readable format |
+| `ls -R` | Lists directories recursively |
+
+### 3.3 Directory Navigation
+
+| Command | Purpose |
+|---|---|
+| `cd directory` | Enters a directory |
+| `cd ..` | Moves to the parent directory |
+| `cd ~` | Moves to the user's home directory |
+| `cd /` | Moves to the root directory |
+| `cd -` | Returns to the previous directory |
+
+### 3.4 Creating Files and Directories
+
+| Command | Purpose |
+|---|---|
+| `mkdir test` | Creates a directory |
+| `mkdir -p parent/child` | Creates nested directories |
+| `touch file.txt` | Creates an empty file if it doesn't exist |
+| `touch file.txt` | Updates the timestamp if the file already exists |
+
+### 3.5 Copying, Moving and Deleting
+
+| Command | Purpose |
+|---|---|
+| `cp file1 file2` | Copies a file |
+| `cp -r dir1 dir2` | Copies a directory recursively |
+| `mv old.txt new.txt` | Renames a file |
+| `mv file.txt directory/` | Moves a file |
+| `rm file.txt` | Deletes a file |
+| `rm -r directory` | Deletes a directory and its contents recursively |
+| `rmdir directory` | Deletes an empty directory |
+
+**Warning:** Be careful with `rm -r` and especially `rm -rf`. Deleted files may not be recoverable.
+
+## 4. Understanding Linux Paths
+
+Linux uses two main types of paths.
+
+### Absolute Path
+
+An absolute path starts from the root directory `/`.
+
+Example:
+
+```bash
+/home/vamsi/devops-practice
+```
+
+### Relative Path
+
+A relative path starts from the current working directory.
+
+Example:
+
+```bash
+Linux/basics
+```
+
+Important symbols:
+
+- `/` — Root directory.
+- `~` — Home directory.
+- `.` — Current directory.
+- `..` — Parent directory.
+
+## 5. Searching for Files and Directories
+
+The `find` command searches for files and directories.
+
+```bash
+find . -name "*.txt"
+```
+
+Searches for files ending in `.txt` from the current directory.
+
+Other examples:
+
+```bash
+find . -type f
+find . -type d
+find . -iname "*.TXT"
+```
+
+- `-type f`: Searches for files.
+- `-type d`: Searches for directories.
+- `-iname`: Searches by name without case sensitivity.
+
+## 6. Searching Text with grep
+
+The `grep` command searches for text patterns inside files.
+
+```bash
+grep "ERROR" application.log
+```
+
+Useful options:
+
+| Command | Purpose |
+|---|---|
+| `grep -i "error" file.log` | Ignores case |
+| `grep -n "ERROR" file.log` | Displays matching line numbers |
+| `grep -r "ERROR" directory/` | Searches recursively |
+| `grep -c "ERROR" file.log` | Counts matching lines |
+
+## 7. Reading Files
+
+| Command | Purpose |
+|---|---|
+| `cat file.txt` | Displays the entire file |
+| `less file.txt` | Opens a file for page-by-page reading |
+| `head file.txt` | Displays the first 10 lines |
+| `head -n 5 file.txt` | Displays the first 5 lines |
+| `tail file.txt` | Displays the last 10 lines |
+| `tail -n 5 file.txt` | Displays the last 5 lines |
+| `tail -f file.log` | Continuously displays new log entries |
+
+To exit `less`, press `q`. To stop `tail -f`, press `Ctrl + C`.
+
+## 8. Writing and Appending to Files
+
+The `echo` command displays text or writes it into a file.
+
+```bash
+echo "Application started" > application.log
+```
+
+The `>` operator creates or overwrites a file.
+
+```bash
+echo "User logged in" >> application.log
+```
+
+The `>>` operator appends text without removing existing content.
+
+## 9. Understanding Linux Logs
+
+Logs are records of events generated by operating systems and applications.
+
+Common log levels:
+
+- INFO: General information.
+- WARNING: Something unexpected that may need attention.
+- ERROR: An operation failed.
+- DEBUG: Detailed information useful for debugging.
+- CRITICAL: A serious failure.
+
+Important log locations:
+
+| Location | Purpose |
+|---|---|
+| `/var/log/` | General system and application logs |
+| `/var/log/syslog` | General system messages on Ubuntu |
+| `/var/log/auth.log` | Authentication-related events |
+| `/var/log/apt/` | Package management logs |
+| `/var/log/nginx/` | Nginx access and error logs |
+
+Example:
+
+```bash
+sudo less /var/log/auth.log
+```
+
+`sudo` runs the command with elevated privileges when necessary.
+
+## 10. Practical Exercise: Application Log
+
+Create a log file and add sample application events:
+
+```bash
+mkdir logs
+touch logs/application.log
+
+echo "Application started" > logs/application.log
+echo "User logged in" >> logs/application.log
+echo "ERROR: Database connection failed" >> logs/application.log
+echo "Application restarted" >> logs/application.log
+echo "ERROR: Request timeout" >> logs/application.log
+echo "Application running successfully" >> logs/application.log
+```
+
+Explore the log:
+
+```bash
+cat logs/application.log
+grep "ERROR" logs/application.log
+grep -n "ERROR" logs/application.log
+head -n 3 logs/application.log
+tail -n 3 logs/application.log
+```
+
+This exercise demonstrates how Linux commands can be used to create, inspect and troubleshoot application logs.
+
+## 11. Real-World DevOps Applications
+
+Linux commands are frequently used in DevOps for:
+
+- Navigating servers and managing files.
+- Inspecting application logs.
+- Finding configuration files.
+- Troubleshooting application failures.
+- Monitoring running systems.
+- Managing application directories and deployment files.
+
+## 12. Key Learnings
+
+- Understand the difference between Linux, Ubuntu, WSL2, terminal and shell.
+- Navigate the Linux filesystem using absolute and relative paths.
+- Create, copy, move and delete files and directories.
+- Search for files using `find`.
+- Search file contents using `grep`.
+- Read files and monitor logs using `cat`, `less`, `head` and `tail`.
+- Understand the purpose of Linux system logs.
